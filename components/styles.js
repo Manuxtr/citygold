@@ -12,11 +12,12 @@ export const mainStyles = StyleSheet.create({
     textAlign: "justify",
   },
   myview: {
-    height: 500,
+    // height: 500,
     width: "100%",
     backgroundColor: "yellow",
     justifyContent: "center",
-    alignItems:"flex-end",
+    alignItems:"center",
+    gap:10
   },
   childView:{
     height: 200,
@@ -26,5 +27,13 @@ export const mainStyles = StyleSheet.create({
     borderWidth:10,
     borderColor:"orange",
     borderRadius:50
+  },
+  textinput:{
+    height:40,
+    width:300,
+    borderWidth:1,
+    borderColor:"grey",
+    color:"black",
+    letterSpacing:0.7
   }
 });
