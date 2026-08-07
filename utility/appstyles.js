@@ -1,4 +1,5 @@
 import { Dimensions, StyleSheet } from "react-native";
+import { myColors } from "../utility/appcolors";
 
 const screenWidth = Dimensions.get("window").width;
 
@@ -21,7 +22,7 @@ export const appStyles = StyleSheet.create({
   },
   flatcard: {
     width: 400,
-    backgroundColor: "grey",
+    backgroundColor: myColors.orange,
     // marginHorizontal: 0,
     borderRadius: 7,
     // overflow: "hidden",

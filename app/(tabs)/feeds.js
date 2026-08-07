@@ -18,6 +18,7 @@ export default function Feeds() {
               color: "blue",
               fontWeight: "600",
               letterSpacing: 0.3,
+              fontFamily:"Canilera DEMO"
             }}
           >
             COURSES
