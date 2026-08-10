@@ -42,4 +42,31 @@ export const appStyles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
   },
+
+  // enrole
+  title:{
+    fontSize:30,
+    fontWeight:"800",
+    fontFamily:"Canilera DEMO",
+    color:"blue",
+    letterSpacing:0.3,
+    marginTop:10,
+    marginLeft:15
+  },
+  imageview:{
+    justifyContent:"center",
+    alignItems:"center",
+  },
+  input:{
+    borderWidth:1,
+    borderColor:"black",
+    borderRadius:6,
+    height:40,
+    paddingHorizontal:10,
+  },
+  inputview:{
+    paddingHorizontal:15,
+    gap:10
+ 
+  }
 });
