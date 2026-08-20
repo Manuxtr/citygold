@@ -1,64 +1,122 @@
-import { useRouter,Link } from "expo-router";
-import { FlatList, Image, Text, View } from "react-native";
+import { Link } from "expo-router";
+import { useState } from "react";
+import { FlatList, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { courseData } from "../../assets/localdata/course";
+import { myColors } from "../../utility/appcolors";
 import { appStyles } from "../../utility/appstyles";
-import { Seperator } from "../../utility/seperator";
 
 export default function Feeds() {
-  const router = useRouter();
+  const [selectedText, setSelectedText] = useState(null);
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: myColors.yellow }}>
         <View style={appStyles.CourseView}>
           <Text
             style={{
               fontSize: 30,
-              color: "blue",
+              color: myColors.navy,
               fontWeight: "600",
               letterSpacing: 0.3,
-              fontFamily:"Canilera DEMO"
+              fontFamily: "Canilera DEMO",
             }}
           >
             COURSES
           </Text>
         </View>
-        <View style={{ flex: 1}}>
+        <View style={{ flex: 1 }}>
           <FlatList
-            contentContainerStyle={{gap:10  }}
+            contentContainerStyle={{ paddingBottom: 20 }}
+            showsVerticalScrollIndicator={false}
             data={courseData}
             keyExtractor={(item) => item.id}
-            
             renderItem={({ item }) => {
               return (
                 <View style={appStyles.flatcard}>
                   <View>
                     <Image style={appStyles.flatimg} source={item.courseImg} />
-                    <Text>
-                      {"COURSE NAME:"} {item.courseNAME}
-                    </Text>
 
-                    <Text>{item.courseDiscription}</Text>
+                    <View style={appStyles.items}>
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          color: myColors.orange,
+                          fontWeight: "700",
+                          letterSpacing: 1,
+                        }}
+                      >
+                        FEATURED COURSE
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: 20,
+                          color: myColors.navy,
+                          fontWeight: "800",
+                          marginTop: 5,
+                        }}
+                      >
+                        {item.courseNAME}
+                      </Text>
+                      <Pressable
+                        onPress={() =>
+                          setSelectedText(
+                            selectedText === item.id ? null : item.id,
+                          )
+                        }
+                        style={{ marginTop: 10 }}
+                      >
+                        <Text style={{ color: "#526071", lineHeight: 21 }}>
+                          {selectedText === item.id
+                            ? item.courseDiscription
+                            : `${item.courseDiscription.slice(0, 80)}...`}
+                        </Text>
+                        <Text
+                          style={{
+                            color: myColors.navy,
+                            fontWeight: "700",
+                            marginTop: 6,
+                          }}
+                        >
+                          {selectedText === item.id ? "Show less" : "Read more"}
+                        </Text>
+                      </Pressable>
+                    </View>
+
                     <View
                       style={{
                         flexDirection: "row",
                         justifyContent: "space-between",
                         alignItems: "center",
-                        paddingBottom: 10,
+                        paddingHorizontal: 18,
+                        paddingBottom: 18,
                       }}
                     >
-                      <Text>
-                        {"COURSE PRICE:"} {item.coursePrice}
+                      <Text
+                        style={{
+                          color: "#526071",
+                          fontSize: 12,
+                          fontWeight: "700",
+                        }}
+                      >
+                        COURSE PRICE{"\n"}
+                        <Text style={{ color: myColors.navy, fontSize: 16 }}>
+                          ₦{item.coursePrice.toLocaleString()}
+                        </Text>
                       </Text>
                       <View style={appStyles.button}>
                         <Link
                           href={{
                             pathname: "(tabs)/enrol",
-                            params: { courseprice: item.coursePrice },
+                            params: {
+                              coursename: item.courseNAME,
+                              price: item.coursePrice,
+                            },
                           }}
                         >
-                          <Text style={{ color: "white" }}>{item.cta}</Text>
+                          <Text style={{ color: "white", fontWeight: "700" }}>
+                            {item.cta}
+                          </Text>
                         </Link>
                       </View>
                     </View>

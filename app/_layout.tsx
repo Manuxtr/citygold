@@ -26,6 +26,9 @@ export default function RootLayout() {
           title: "index",
         }}
       />
+      <Stack.Screen
+      name="signup"
+      />
     </Stack>
   );
 }

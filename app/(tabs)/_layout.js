@@ -21,7 +21,7 @@ export default function TabLayout() {
       name="enrol"
       options={{
         title: "Enrol",
-        headerShown: true,
+        headerShown: false,
         tabBarIcon: () => <MaterialIcons name="add-circle" size={24} color="black" />
       }}
       />
@@ -29,7 +29,7 @@ export default function TabLayout() {
       name="students" 
       options={{
         title:"View Students",
-        headerShown:true,
+        headerShown:false,
         tabBarIcon: () => <Ionicons name="people" size={24} color="black" />
         
       }}
@@ -38,7 +38,7 @@ export default function TabLayout() {
       name="settings" 
       options={{
         title:"settings",
-        headerShown:true,
+        headerShown:false,
         tabBarIcon: () => <MaterialIcons name="settings" size={24} color="black" />
       }}
       />
