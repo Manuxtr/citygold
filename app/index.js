@@ -58,7 +58,7 @@ export default function Index() {
             <View style={appStyles.authForm}>
               <Text style={appStyles.authTitle}>Welcome back</Text>
               <Text style={appStyles.authSubtitle}>
-                Sign in to continue to CityGold.
+                Sign in to CityGold.
               </Text>
               <View style={appStyles.fieldGroup}>
                 <Text style={appStyles.fieldLabel}>Email address</Text>

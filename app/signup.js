@@ -1,5 +1,5 @@
 import { MaterialIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { useFormik } from "formik";
 import { useState } from "react";
 import {
@@ -161,6 +161,11 @@ export default function Signup() {
                   <Text style={appStyles.authButtonText}>Create account</Text>
                 )}
               </TouchableOpacity>
+              <Link href="/" style={appStyles.authLink}>
+                <Text style={appStyles.authLink}>
+                  Already have an account? Log in
+                </Text>
+              </Link>
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
