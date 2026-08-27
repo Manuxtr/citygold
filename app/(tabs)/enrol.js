@@ -26,24 +26,43 @@ import { appStyles } from "../../utility/appstyles";
 // import { Host, DateTimePicker } from "expo-system-ui";
 import RNDateTimePicker from "@react-native-community/datetimepicker";
 import * as ImagePicker from "expo-image-picker";
-import { addDoc, collection } from "firebase/firestore";
+import { addDoc, collection, doc, updateDoc } from "firebase/firestore";
 import { db } from "../../config/firebaseconfig";
 
 export default function Enrolment() {
-  const [firstname, setFirstName] = useState("");
-  const [lastname, setLastName] = useState("");
+  const {
+    price,
+    coursename,
+    studentId,
+    firstname: initialFirstName,
+    lastname: initialLastName,
+    address: initialAddress,
+    email: initialEmail,
+    phone: initialPhone,
+    gender: initialGender,
+    course: initialCourse,
+    startDate: initialStartDate,
+    endDate: initialEndDate,
+    imageUri,
+  } = useLocalSearchParams();
+
+  const [firstname, setFirstName] = useState(initialFirstName || "");
+  const [lastname, setLastName] = useState(initialLastName || "");
   const insets = useSafeAreaInsets();
-  const [address, setAddress] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [gender, setGender] = useState("");
-  const { price, coursename } = useLocalSearchParams();
-  const [course, setCourse] = useState(coursename || "");
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(new Date());
+  const [address, setAddress] = useState(initialAddress || "");
+  const [email, setEmail] = useState(initialEmail || "");
+  const [phone, setPhone] = useState(initialPhone || "");
+  const [gender, setGender] = useState(initialGender || "");
+  const [course, setCourse] = useState(initialCourse || coursename || "");
+  const [startDate, setStartDate] = useState(
+    initialStartDate ? new Date(initialStartDate) : new Date(),
+  );
+  const [endDate, setEndDate] = useState(
+    initialEndDate ? new Date(initialEndDate) : new Date(),
+  );
   const [showStartPicker, setShowStartPicker] = useState(false);
   const [showEndPicker, setShowEndPicker] = useState(false);
-  const [image, setImage] = useState(null);
+  const [image, setImage] = useState(imageUri ? { uri: imageUri } : null);
   const [isloading, setIsLoading] = useState(false);
 
   const router = useRouter();
@@ -72,6 +91,21 @@ export default function Enrolment() {
     }
   };
 
+  const clearForm = () => {
+    setFirstName("");
+    setLastName("");
+    setAddress("");
+    setEmail("");
+    setPhone("");
+    setGender("");
+    setCourse("");
+    setStartDate(new Date());
+    setEndDate(new Date());
+    setImage(null);
+    setShowStartPicker(false);
+    setShowEndPicker(false);
+  };
+
   // hnadle Enrolement
   const HandleEnrolement = async () => {
     if (!firstname.trim() || !lastname.trim() || !email.trim()) {
@@ -96,7 +130,12 @@ export default function Enrolment() {
       };
 
       setIsLoading(true);
-      await addDoc(collection(db, "studentdata"), studentBioData);
+      if (studentId) {
+        await updateDoc(doc(db, "studentdata", studentId), studentBioData);
+      } else {
+        await addDoc(collection(db, "studentdata"), studentBioData);
+      }
+      clearForm();
       Alert.alert("Success", "Student Enroled sucessfully", [
         { text: "okay", onPress: () => router.push("/(tabs)/students") },
       ]);

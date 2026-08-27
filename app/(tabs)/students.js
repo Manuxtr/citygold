@@ -1,10 +1,20 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
+import { useRouter } from "expo-router";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+} from "firebase/firestore";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
   Image,
+  Modal,
   Pressable,
   RefreshControl,
   StyleSheet,
@@ -14,6 +24,7 @@ import {
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../config/firebaseconfig";
 import { myColors } from "../../utility/appcolors";
+import { useAuthStore } from "../../config/useauthstore";
 
 const formatDate = (value) => {
   if (!value) return "Not set";
@@ -33,9 +44,12 @@ const getInitials = (student) =>
   "?";
 
 export default function Students() {
+  const router = useRouter();
   const [students, setStudents] = useState([]);
+  const [selectedStudent, setSelectedStudent] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+
 
   useEffect(() => {
     const studentsQuery = query(
@@ -101,6 +115,17 @@ export default function Students() {
             <View style={styles.statusDot} />
             <Text style={styles.statusText}>Enrolled</Text>
           </View>
+          <Pressable
+            onPress={() => setSelectedStudent(item)}
+            style={styles.moreButton}
+            accessibilityLabel={`Manage ${item.firstname || "student"}`}
+          >
+            <Ionicons
+              name="ellipsis-vertical"
+              size={20}
+              color={myColors.navy}
+            />
+          </Pressable>
         </View>
 
         <View style={styles.details}>
@@ -204,6 +229,102 @@ export default function Students() {
             }
           />
         )}
+        <Modal
+          visible={!!selectedStudent}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setSelectedStudent(null)}
+        >
+          <Pressable
+            style={styles.modalBackdrop}
+            onPress={() => setSelectedStudent(null)}
+          >
+            <Pressable
+              style={styles.modalCard}
+              onPress={(event) => event.stopPropagation()}
+            >
+              <View style={styles.modalHeader}>
+                <View>
+                  <Text style={styles.modalEyebrow}>STUDENT DETAILS</Text>
+                  <Text style={styles.modalTitle}>
+                    {selectedStudent?.firstname || "Unnamed"}{" "}
+                    {selectedStudent?.lastname || "student"}
+                  </Text>
+                </View>
+                <Pressable
+                  onPress={() => setSelectedStudent(null)}
+                  accessibilityLabel="Close"
+                >
+                  <Ionicons name="close" size={24} color={myColors.navy} />
+                </Pressable>
+              </View>
+              <View style={styles.periodBox}>
+                <Text style={styles.footerLabel}>ENROLMENT PERIOD</Text>
+                <Text style={styles.periodValue}>
+                  {formatDate(selectedStudent?.startDate)} -{" "}
+                  {formatDate(
+                    selectedStudent?.endDate || selectedStudent?.setEndDate,
+                  )}
+                </Text>
+              </View>
+              <View style={styles.modalActions}>
+                <Pressable
+                  style={styles.editButton}
+                  onPress={() => {
+                    const student = selectedStudent;
+                    if (!student) return;
+                    setSelectedStudent(null);
+                    router.push({
+                      pathname: "(tabs)/enrol",
+                      params: {
+                        studentId: student.id,
+                        firstname: student.firstname || "",
+                        lastname: student.lastname || "",
+                        address: student.address || "",
+                        email: student.email || "",
+                        phone: student.phone || "",
+                        gender: student.gender || "",
+                        course: student.course || "",
+                        price: student.price || "",
+                        startDate: student.startDate || "",
+                        endDate: student.endDate || student.setEndDate || "",
+                        imageUri: student.uri || "",
+                      },
+                    });
+                  }}
+                >
+                  <Ionicons name="create-outline" size={18} color="#FFFFFF" />
+                 {isLoading ? (<ActivityIndicator size={"small"} color={myColors.yellow}/>) : (<Text style={styles.actionText}>Edit</Text>)}
+                </Pressable>
+                <Pressable
+                  style={styles.deleteButton}
+                  onPress={() => {
+                    const student = selectedStudent;
+                    if (!student) return;
+                    Alert.alert(
+                      "Delete student",
+                      "This record will be permanently deleted.",
+                      [
+                        { text: "Cancel", style: "cancel" },
+                        {
+                          text: "Delete",
+                          style: "destructive",
+                          onPress: async () => {
+                            await deleteDoc(doc(db, "studentdata", student.id));
+                            setSelectedStudent(null);
+                          },
+                        },
+                      ],
+                    );
+                  }}
+                >
+                  <Ionicons name="trash-outline" size={18} color="#FFFFFF" />
+                 {isLoading ? (<ActivityIndicator size={"small"} color={myColors.yellow}/>):( <Text style={styles.actionText}>Delete</Text>)}
+                </Pressable>
+              </View>
+            </Pressable>
+          </Pressable>
+        </Modal>
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -279,6 +400,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   statusText: { color: "#3C9A69", fontSize: 11, fontWeight: "700" },
+  moreButton: { padding: 6, marginLeft: 4 },
   details: {
     borderTopWidth: 1,
     borderBottomWidth: 1,
@@ -340,4 +462,67 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   retryText: { color: "#FFFFFF", fontWeight: "700" },
+  modalBackdrop: {
+    flex: 1,
+    justifyContent: "flex-end",
+    backgroundColor: "rgba(19, 52, 88, 0.38)",
+  },
+  modalCard: {
+    backgroundColor: "#FFFFFF",
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    padding: 22,
+    paddingBottom: 32,
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+  },
+  modalEyebrow: {
+    color: myColors.orange,
+    fontSize: 11,
+    fontWeight: "800",
+    letterSpacing: 1.2,
+  },
+  modalTitle: {
+    color: myColors.navy,
+    fontSize: 22,
+    fontWeight: "800",
+    marginTop: 5,
+  },
+  periodBox: {
+    backgroundColor: myColors.yellow,
+    borderRadius: 12,
+    padding: 15,
+    marginTop: 20,
+  },
+  periodValue: {
+    color: myColors.navy,
+    fontSize: 15,
+    fontWeight: "700",
+    marginTop: 6,
+  },
+  modalActions: { flexDirection: "row", gap: 12, marginTop: 18 },
+  editButton: {
+    flex: 1,
+    height: 48,
+    borderRadius: 10,
+    backgroundColor: myColors.navy,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+  },
+  deleteButton: {
+    flex: 1,
+    height: 48,
+    borderRadius: 10,
+    backgroundColor: "#B42318",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+  },
+  actionText: { color: "#FFFFFF", fontSize: 15, fontWeight: "800" },
 });

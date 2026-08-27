@@ -118,6 +118,7 @@ export default function Feeds() {
                             {item.cta}
                           </Text>
                         </Link>
+                        
                       </View>
                     </View>
                   </View>

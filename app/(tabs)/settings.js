@@ -1,9 +1,26 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { ScrollView, Text, View ,TouchableOpacity} from "react-native";
+import { ScrollView, Text, View ,TouchableOpacity,Alert} from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { myColors } from "../../utility/appcolors";
+import { useRouter,Link } from "expo-router";
+import { useAuthStore } from "../../config/useauthstore";
 
 export default function Settings() {
+  const logout = useAuthStore((state) => state.logout)
+  const router = useRouter()
+
+
+
+  const HandleLogout = async() => {
+    try {
+      await logout()
+      router.replace("/")
+      Alert.alert("GOOD BYE")
+    } catch (error) {
+      Alert.alert("Error","errror occuured while loging out try again",error.message)
+      
+    }
+  }
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1, backgroundColor: "#F5F7FA" }}>
@@ -98,10 +115,12 @@ export default function Settings() {
               />
             </View>
           ))}
-          <TouchableOpacity style={{flexDirection:"row" ,justifyContent:"center",alignItems:"center" }}>
+          <TouchableOpacity onPress={HandleLogout} style={{flexDirection:"row" ,justifyContent:"center",alignItems:"center" }}>
             <Ionicons name="log-out" size={40} color={myColors.navy}/>
             <Text style={{color:myColors.navy ,fontSize:15,fontWeight:"700"}}>LOGOUT</Text>
           </TouchableOpacity>
+
+          
         </ScrollView>
       </SafeAreaView>
     </SafeAreaProvider>
