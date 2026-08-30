@@ -39,7 +39,7 @@ export default function Index() {
         router.replace("/(tabs)/feeds");
         Alert.alert("success", "welcome back ");
       } catch (error) {
-        Alert.alert("error", "try again");
+        Alert.alert("error", "try again",error.message);
       }
     },
   });

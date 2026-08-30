@@ -23,7 +23,6 @@ import { courseData } from "../../assets/localdata/course";
 import { UserGender } from "../../assets/localdata/usergender";
 import { myColors } from "../../utility/appcolors";
 import { appStyles } from "../../utility/appstyles";
-// import { Host, DateTimePicker } from "expo-system-ui";
 import RNDateTimePicker from "@react-native-community/datetimepicker";
 import * as ImagePicker from "expo-image-picker";
 import { addDoc, collection, doc, updateDoc } from "firebase/firestore";

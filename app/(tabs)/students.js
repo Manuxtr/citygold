@@ -24,7 +24,6 @@ import {
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../config/firebaseconfig";
 import { myColors } from "../../utility/appcolors";
-import { useAuthStore } from "../../config/useauthstore";
 
 const formatDate = (value) => {
   if (!value) return "Not set";
@@ -49,7 +48,6 @@ export default function Students() {
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
-
 
   useEffect(() => {
     const studentsQuery = query(
@@ -294,7 +292,11 @@ export default function Students() {
                   }}
                 >
                   <Ionicons name="create-outline" size={18} color="#FFFFFF" />
-                 {isLoading ? (<ActivityIndicator size={"small"} color={myColors.yellow}/>) : (<Text style={styles.actionText}>Edit</Text>)}
+                  {isLoading ? (
+                    <ActivityIndicator size={"small"} color={myColors.yellow} />
+                  ) : (
+                    <Text style={styles.actionText}>Edit</Text>
+                  )}
                 </Pressable>
                 <Pressable
                   style={styles.deleteButton}
@@ -319,7 +321,11 @@ export default function Students() {
                   }}
                 >
                   <Ionicons name="trash-outline" size={18} color="#FFFFFF" />
-                 {isLoading ? (<ActivityIndicator size={"small"} color={myColors.yellow}/>):( <Text style={styles.actionText}>Delete</Text>)}
+                  {isLoading ? (
+                    <ActivityIndicator size={"small"} color={myColors.yellow} />
+                  ) : (
+                    <Text style={styles.actionText}>Delete</Text>
+                  )}
                 </Pressable>
               </View>
             </Pressable>
@@ -366,10 +372,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginBottom: 14,
     padding: 16,
-    shadowColor: myColors.navy,
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
+    boxShadow: "0px 4px 10px rgba(19, 52, 88, 0.08)",
     elevation: 3,
   },
   cardHeader: { flexDirection: "row", alignItems: "center" },

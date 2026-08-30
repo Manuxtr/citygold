@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.djmanuwave.citygold"
     },
     "web": {
       "output": "static",
@@ -52,6 +53,7 @@
       "eas": {
         "projectId": "9f761219-b53e-4079-b02c-4c8a3d4027f2"
       }
-    }
+    },
+    "owner": "djmanuwave"
   }
 }

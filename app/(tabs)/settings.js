@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { ScrollView, Text, View ,TouchableOpacity,Alert} from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { myColors } from "../../utility/appcolors";
-import { useRouter,Link } from "expo-router";
+import { useRouter } from "expo-router";
 import { useAuthStore } from "../../config/useauthstore";
 
 export default function Settings() {

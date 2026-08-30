@@ -1,7 +1,7 @@
 // Import the functions you need from the SDKs you need
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { initializeAuth, getReactNativePersistence } from "firebase/auth";
+import { initializeAuth, getReactNativePersistence, getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
@@ -12,7 +12,9 @@ const firebaseConfig = {
   storageBucket: "agatechweb.firebasestorage.app",
   messagingSenderId: "752708496163",
   appId: "1:752708496163:web:389020d1faa14719c3ba96",
+
 };
+console.log("API KEY LOADED:", !!firebaseConfig.apiKey);
 
 // Initialize Firebase
 let app;
@@ -31,8 +33,13 @@ try {
 const db = getFirestore(app);
 
 // Initialize auth with AsyncStorage persistence
-const auth = initializeAuth(app, {
+let auth
+try {
+   auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),
 });
 
+} catch (error) {
+  auth = getAuth(app)
+}
 export { app, db, auth };

@@ -47,7 +47,7 @@ export const useAuthStore = create((set) => ({
         console.log("hiii", userDoc);
 
         const userData = userDoc.exists()
-          ? { id: firebaseUser.id, uid: firebaseUser.uid, ...userDoc.data() }
+          ? { id: firebaseUser.uid, uid: firebaseUser.uid, ...userDoc.data() }
           : {
               id: firebaseUser.uid,
               uid: firebaseUser.uid,
