@@ -4,7 +4,7 @@
     "slug": "citygold",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/CTEL.jpg",
+    "icon": "./assets/images/CTEL.png",
     "scheme": "citygold",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -31,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/CTE.jpg",
+          "image": "./assets/images/CTE.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",

@@ -141,7 +141,7 @@ export default function Enrolment() {
       setIsLoading(false);
     } catch (error) {
       Alert.alert("ERRROR", "STUDENT ENROLMENT FAILED");
-      console.log("vmfvmm", error);
+  
     }
   };
 

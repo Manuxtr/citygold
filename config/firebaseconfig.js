@@ -17,7 +17,7 @@ const firebaseConfig = {
   messagingSenderId: "752708496163",
   appId: "1:752708496163:web:389020d1faa14719c3ba96",
 };
-console.log("API KEY LOADED:", !!firebaseConfig.apiKey);
+
 
 // Initialize Firebase
 let app;
