@@ -1,7 +1,11 @@
 // Import the functions you need from the SDKs you need
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { initializeAuth, getReactNativePersistence, getAuth } from "firebase/auth";
+import {
+  getAuth,
+  getReactNativePersistence,
+  initializeAuth,
+} from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
@@ -12,7 +16,6 @@ const firebaseConfig = {
   storageBucket: "agatechweb.firebasestorage.app",
   messagingSenderId: "752708496163",
   appId: "1:752708496163:web:389020d1faa14719c3ba96",
-
 };
 console.log("API KEY LOADED:", !!firebaseConfig.apiKey);
 
@@ -32,14 +35,21 @@ try {
 // Get firestore db
 const db = getFirestore(app);
 
-// Initialize auth with AsyncStorage persistence
-let auth
+// Initialize auth with AsyncStorage persistence.
+// This must be a single persistent instance so the session survives
+// app restarts and the "login after reopen" bug does not happen.
+let auth;
 try {
-   auth = initializeAuth(app, {
-  persistence: getReactNativePersistence(AsyncStorage),
-});
-
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage),
+  });
 } catch (error) {
-  auth = getAuth(app)
+  console.warn(
+    "Firebase auth was already initialized. Reusing the existing instance.",
+    error,
+  );
+  auth = getAuth(app);
 }
-export { app, db, auth };
+
+export { app, auth, db };
+
